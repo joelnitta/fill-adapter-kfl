@@ -1,4 +1,4 @@
-# Adapter Filling for NGS Submission
+# Adapter Filling for NGS Submission at Kuo Fern Lab
 
 Automated workflow to fill in adapter sequences for next-generation DNA 
 sequencing order submissions.
@@ -41,6 +41,10 @@ Nitta lab 👨_🔬.xlsx`
 - **Adapter reference**: `2025 library construction record.xlsx`
   - Master table of adapter sequences
   - Sheet: "NEBNext UMI Set 3"
+- **Human-filled reference** (optional): 
+`基龍米克斯Library送件樣品訊息單_capture260320_filled_human.xlsx`
+  - Manually filled spreadsheet for verification of automated results
+  - Used by `check_results.R` to compare automated vs. manual output
 
 ## Output
 
