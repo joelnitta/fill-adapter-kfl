@@ -179,6 +179,16 @@ for sample '%s'\n",
   }
 
   # Fill in the data
+  # If this is a HYMEN placeholder, also update the sample name
+  if (
+    grepl("^HYMEN", lib_id, ignore.case = TRUE) &&
+      grepl("^sample [0-9]+$", sample_name, ignore.case = TRUE)
+  ) {
+    actual_sample_name <- adapter_match$Sample[1]
+    submission_data$Sample_Name[i] <- actual_sample_name
+    cat(sprintf("  -> Updated Sample_Name to: %s\n", actual_sample_name))
+  }
+
   submission_data$I7_Index_ID[i] <- adapter_info$i7_index_id[1]
   submission_data$index[i] <- adapter_info$i7_sequence[1]
   submission_data$I5_Index_ID[i] <- adapter_info$i5_index_id[1]
